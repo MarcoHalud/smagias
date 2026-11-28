@@ -17,8 +17,11 @@
   </header>
 
   <main>
-    <p id="status">Carregando...</p>
-    <ul id="items-list"></ul>
+    <div class="toolbar">
+      <input type="search" id="search-input" placeholder="Filtrar por nome, escola, classe ou texto..." aria-label="Filtrar registros">
+      <p id="status">Carregando...</p>
+    </div>
+    <section id="items-list" class="cards" aria-live="polite"></section>
   </main>
 
   <script type="module" src="./js/app.js"></script>

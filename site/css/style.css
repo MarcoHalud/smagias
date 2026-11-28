@@ -3,11 +3,15 @@
   font-family: system-ui, -apple-system, sans-serif;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0 auto;
   max-width: 960px;
   padding: 1.5rem;
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 header {
@@ -16,7 +20,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 nav {
@@ -31,4 +35,94 @@ button {
 
 button.active {
   font-weight: 700;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+#search-input {
+  flex: 1 1 280px;
+  padding: 0.55rem 0.75rem;
+  font: inherit;
+}
+
+#status {
+  margin: 0;
+  opacity: 0.85;
+}
+
+.cards {
+  display: grid;
+  gap: 1rem;
+}
+
+.card {
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.card-subtitle {
+  margin: 0 0 0.75rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+.spell-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.35rem 1rem;
+  margin: 0 0 0.9rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 6px;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  font-size: 0.92rem;
+}
+
+.spell-meta p {
+  margin: 0;
+}
+
+.card-description p {
+  margin: 0 0 0.75rem;
+}
+
+.card-description p:last-child {
+  margin-bottom: 0;
+}
+
+.card-description h3,
+.card-description h4,
+.card-description h5 {
+  margin: 1rem 0 0.4rem;
+}
+
+.card-description ul {
+  margin: 0 0 0.75rem;
+  padding-left: 1.4rem;
+}
+
+.card-description table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.92rem;
+}
+
+.card-description th,
+.card-description td {
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  padding: 0.4rem 0.6rem;
+  text-align: left;
 }
