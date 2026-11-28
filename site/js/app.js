@@ -3,15 +3,17 @@ const DATA_FILES = {
     spells: './data/spells.json',
     feats: './data/feats.json',
     'magic-items': './data/magic-items.json',
+    classes: './data/classes.json',
   },
   'pt-br': {
     spells: './data/spells.pt-br.json',
     feats: './data/feats.pt-br.json',
     'magic-items': './data/magic-items.pt-br.json',
+    classes: './data/classes.pt-br.json',
   },
 };
 
-const CATEGORIES = ['spells', 'feats', 'magic-items'];
+const CATEGORIES = ['spells', 'feats', 'magic-items', 'classes'];
 
 const I18N = {
   en: {
@@ -20,12 +22,18 @@ const I18N = {
       spells: 'Spells',
       feats: 'Feats',
       'magic-items': 'Magic Items',
+      classes: 'Classes',
+      search: 'Search All',
       favorites: 'Favorites',
     },
     searchPlaceholder: 'Filter by name, school, class, or text...',
     loading: (cat) => `Loading ${cat}...`,
     countAll: (total, cat) => `${total} record(s) in ${cat}.`,
     countFiltered: (shown, total, cat) => `${shown} of ${total} record(s) in ${cat}.`,
+    searchPrompt: 'Type a term above to search across Spells, Feats, Magic Items, and Classes.',
+    searchResults: (shown, total, query) => `${shown} result(s) for "${query}" across ${total} total records.`,
+    prevMatch: 'Previous match (Shift+Enter)',
+    nextMatch: 'Next match (Enter)',
     emptyFavorites: 'No favorite items yet. Click ☆ on any spell, feat, or magic item to save it.',
     addFavorite: 'Add to favorites',
     removeFavorite: 'Remove from favorites',
@@ -43,12 +51,18 @@ const I18N = {
       spells: 'Magias',
       feats: 'Talentos',
       'magic-items': 'Itens Mágicos',
+      classes: 'Classes',
+      search: 'Busca Geral',
       favorites: 'Favoritos',
     },
     searchPlaceholder: 'Filtrar por nome, escola, classe ou texto...',
     loading: (cat) => `Carregando ${cat}...`,
     countAll: (total, cat) => `${total} registro(s) em ${cat}.`,
     countFiltered: (shown, total, cat) => `${shown} de ${total} registro(s) em ${cat}.`,
+    searchPrompt: 'Digite um termo acima para buscar em Magias, Talentos, Itens Mágicos e Classes.',
+    searchResults: (shown, total, query) => `${shown} resultado(s) para "${query}" em ${total} registros.`,
+    prevMatch: 'Ocorrência anterior (Shift+Enter)',
+    nextMatch: 'Próxima ocorrência (Enter)',
     emptyFavorites: 'Nenhum item favoritado ainda. Clique em ☆ em qualquer magia, talento ou item mágico para salvar.',
     addFavorite: 'Adicionar aos favoritos',
     removeFavorite: 'Remover dos favoritos',
@@ -72,10 +86,16 @@ let currentCategory = 'spells';
 
 const cache = new Map();
 const favorites = loadFavorites();
+let searchHits = [];
+let currentHitIndex = -1;
 
 const statusEl = document.getElementById('status');
 const listEl = document.getElementById('items-list');
 const searchInput = document.getElementById('search-input');
+const searchNavEl = document.getElementById('search-nav');
+const hitCounterEl = document.getElementById('hit-counter');
+const prevHitBtn = document.getElementById('prev-hit');
+const nextHitBtn = document.getElementById('next-hit');
 const categoryButtons = document.querySelectorAll('nav button[data-source]');
 const langButtons = document.querySelectorAll('.lang-switch button[data-lang]');
 
@@ -107,7 +127,7 @@ function toggleFavorite(category, index) {
   saveFavorites();
   applyLanguageUI();
   if (currentCategory === 'favorites') {
-    loadFavoritesView(currentLang);
+    loadAllCategoriesView(currentLang, 'favorites');
   }
 }
 
@@ -187,7 +207,7 @@ function renderDescription(markdown) {
           continue;
         }
 
-        const listMatch = trimmed.match(/^-\s+(.+)$/);
+        const listMatch = trimmed.match(/^(?:-|•)\s+(.+)$/);
         if (listMatch) {
           flushParagraph();
           if (!inList) {
@@ -295,6 +315,10 @@ function applyLanguageUI() {
   const strings = I18N[currentLang];
   document.documentElement.lang = strings.htmlLang;
   searchInput.placeholder = strings.searchPlaceholder;
+  prevHitBtn.title = strings.prevMatch;
+  prevHitBtn.setAttribute('aria-label', strings.prevMatch);
+  nextHitBtn.title = strings.nextMatch;
+  nextHitBtn.setAttribute('aria-label', strings.nextMatch);
 
   for (const btn of categoryButtons) {
     const source = btn.dataset.source;
@@ -309,31 +333,154 @@ function applyLanguageUI() {
   }
 }
 
+function normalizeText(text) {
+  return (text ?? '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
+
+function getMatchPriority(item, query) {
+  const name = normalizeText(item.name);
+  if (name === query) return 0;
+  if (name.startsWith(query)) return 1;
+  if (name.includes(query)) return 2;
+  return 3;
+}
+
+function highlightMatches(container, query) {
+  searchHits = [];
+  currentHitIndex = -1;
+
+  if (!query) {
+    searchNavEl.hidden = true;
+    hitCounterEl.textContent = '0 / 0';
+    return;
+  }
+
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  const textNodes = [];
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('button, mark')) continue;
+    if (node.nodeValue && normalizeText(node.nodeValue).includes(query)) {
+      textNodes.push(node);
+    }
+  }
+
+  for (const textNode of textNodes) {
+    const raw = textNode.nodeValue;
+    const normChars = [];
+    const indexMap = [];
+
+    for (let i = 0; i < raw.length; i += 1) {
+      const stripped = raw[i].normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      for (const ch of stripped) {
+        normChars.push(ch);
+        indexMap.push(i);
+      }
+    }
+
+    const normText = normChars.join('');
+    const ranges = [];
+    let pos = 0;
+    while ((pos = normText.indexOf(query, pos)) !== -1) {
+      const start = indexMap[pos];
+      const lastNormIdx = pos + query.length - 1;
+      let end = indexMap[lastNormIdx] + 1;
+      while (end < raw.length && /[\u0300-\u036f]/.test(raw[end].normalize('NFD'))) {
+        if (raw[end].normalize('NFD').replace(/[\u0300-\u036f]/g, '') === '') {
+          end += 1;
+        } else {
+          break;
+        }
+      }
+      ranges.push([start, end]);
+      pos += query.length;
+    }
+
+    if (ranges.length === 0) continue;
+
+    const frag = document.createDocumentFragment();
+    let cursor = 0;
+    for (const [start, end] of ranges) {
+      if (start > cursor) {
+        frag.appendChild(document.createTextNode(raw.slice(cursor, start)));
+      }
+      const mark = document.createElement('mark');
+      mark.className = 'search-hit';
+      mark.textContent = raw.slice(start, end);
+      frag.appendChild(mark);
+      searchHits.push(mark);
+      cursor = end;
+    }
+    if (cursor < raw.length) {
+      frag.appendChild(document.createTextNode(raw.slice(cursor)));
+    }
+    textNode.parentNode.replaceChild(frag, textNode);
+  }
+
+  searchNavEl.hidden = searchHits.length === 0;
+  if (searchHits.length > 0) {
+    setActiveHit(0, false);
+  } else {
+    hitCounterEl.textContent = '0 / 0';
+  }
+}
+
+function setActiveHit(nextIndex, scroll = true) {
+  if (searchHits.length === 0) return;
+
+  if (currentHitIndex >= 0 && searchHits[currentHitIndex]) {
+    searchHits[currentHitIndex].classList.remove('current-hit');
+  }
+
+  currentHitIndex = ((nextIndex % searchHits.length) + searchHits.length) % searchHits.length;
+  const activeHit = searchHits[currentHitIndex];
+  activeHit.classList.add('current-hit');
+  hitCounterEl.textContent = `${currentHitIndex + 1} / ${searchHits.length}`;
+
+  if (scroll) {
+    activeHit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
 function renderEntries(entries, showCategoryBadge = false) {
   const strings = I18N[currentLang];
   const categoryLabel = strings.categories[currentCategory] ?? currentCategory;
-  const query = searchInput.value.trim().toLowerCase();
+  const rawQuery = searchInput.value.trim();
+  const query = normalizeText(rawQuery);
   const filtered = query
-    ? entries.filter(({ item }) => {
-        const haystack = [
-          item.name,
-          item.subtitle,
-          item.category,
-          item.castingTime,
-          item.range,
-          item.components,
-          item.duration,
-          item.description,
-        ]
-          .filter(Boolean)
-          .join(' ')
-          .toLowerCase();
-        return haystack.includes(query);
-      })
+    ? entries
+        .filter(({ item }) => {
+          const haystack = normalizeText(
+            [
+              item.name,
+              item.subtitle,
+              item.category,
+              item.castingTime,
+              item.range,
+              item.components,
+              item.duration,
+              item.description,
+            ]
+              .filter(Boolean)
+              .join(' '),
+          );
+          return haystack.includes(query);
+        })
+        .sort((a, b) => getMatchPriority(a.item, query) - getMatchPriority(b.item, query))
     : entries;
 
   if (currentCategory === 'favorites' && entries.length === 0) {
     statusEl.textContent = strings.emptyFavorites;
+  } else if (currentCategory === 'search' && !query) {
+    statusEl.textContent = strings.searchPrompt;
+    listEl.innerHTML = '';
+    highlightMatches(listEl, '');
+    return;
+  } else if (currentCategory === 'search') {
+    statusEl.textContent = strings.searchResults(filtered.length, entries.length, searchInput.value.trim());
   } else {
     statusEl.textContent =
       filtered.length === entries.length
@@ -347,6 +494,7 @@ function renderEntries(entries, showCategoryBadge = false) {
     fragment.appendChild(createCard(item, category, index, showCategoryBadge));
   }
   listEl.appendChild(fragment);
+  highlightMatches(listEl, query);
 }
 
 async function fetchCategoryItems(lang, category) {
@@ -368,9 +516,9 @@ async function fetchCategoryItems(lang, category) {
   return items;
 }
 
-async function loadFavoritesView(lang) {
+async function loadAllCategoriesView(lang, mode) {
   const strings = I18N[lang];
-  statusEl.textContent = strings.loading(strings.categories.favorites);
+  statusEl.textContent = strings.loading(strings.categories[mode]);
   listEl.innerHTML = '';
 
   try {
@@ -381,12 +529,12 @@ async function loadFavoritesView(lang) {
       })),
     );
 
-    if (currentLang !== lang || currentCategory !== 'favorites') return;
+    if (currentLang !== lang || currentCategory !== mode) return;
 
     const entries = [];
     for (const { category, items } of datasets) {
       items.forEach((item, index) => {
-        if (favorites.has(makeFavoriteId(category, index))) {
+        if (mode === 'search' || favorites.has(makeFavoriteId(category, index))) {
           entries.push({ item, category, index });
         }
       });
@@ -394,7 +542,7 @@ async function loadFavoritesView(lang) {
 
     renderEntries(entries, true);
   } catch (error) {
-    statusEl.textContent = strings.error('favorites', error.message);
+    statusEl.textContent = strings.error(mode, error.message);
   }
 }
 
@@ -403,8 +551,11 @@ async function loadData(lang = currentLang, category = currentCategory) {
   currentCategory = category;
   applyLanguageUI();
 
-  if (category === 'favorites') {
-    await loadFavoritesView(lang);
+  if (category === 'favorites' || category === 'search') {
+    await loadAllCategoriesView(lang, category);
+    if (category === 'search') {
+      searchInput.focus();
+    }
     return;
   }
 
@@ -451,8 +602,8 @@ for (const button of langButtons) {
 }
 
 searchInput.addEventListener('input', () => {
-  if (currentCategory === 'favorites') {
-    loadFavoritesView(currentLang);
+  if (currentCategory === 'favorites' || currentCategory === 'search') {
+    loadAllCategoriesView(currentLang, currentCategory);
     return;
   }
   const cacheKey = `${currentLang}:${currentCategory}`;
@@ -460,6 +611,20 @@ searchInput.addEventListener('input', () => {
     const entries = cache.get(cacheKey).map((item, index) => ({ item, category: currentCategory, index }));
     renderEntries(entries, false);
   }
+});
+
+searchInput.addEventListener('keydown', (event) => {
+  if (event.key !== 'Enter' || searchHits.length === 0) return;
+  event.preventDefault();
+  setActiveHit(currentHitIndex + (event.shiftKey ? -1 : 1));
+});
+
+prevHitBtn.addEventListener('click', () => {
+  setActiveHit(currentHitIndex - 1);
+});
+
+nextHitBtn.addEventListener('click', () => {
+  setActiveHit(currentHitIndex + 1);
 });
 
 loadData(currentLang, currentCategory);

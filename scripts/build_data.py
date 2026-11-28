@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 DOCS_DIR = ROOT / "docs"
 DATA_DIR = ROOT / "site" / "data"
 
+HEADING_H2_RE = re.compile(r"^##\s+(.+?)\s*$")
 HEADING_H4_RE = re.compile(r"^####\s+(.+?)\s*$")
 ITALIC_LINE_RE = re.compile(r"^_(.+?)_\s*$")
 BOLD_FIELD_RE = re.compile(r"^\*\*(.+?):\*\*\s*(.+?)\s*$")
@@ -32,6 +33,7 @@ LANGUAGE_CONFIG = {
         "spells": ("spells.md", "## Spell Descriptions"),
         "feats": ("feats.md", "## Feat Descriptions"),
         "magic_items": ("magic-items.md", "## Magic Items A–Z"),
+        "classes": "classes.md",
         "field_map": {
             "Casting Time": "castingTime",
             "Range": "range",
@@ -44,6 +46,7 @@ LANGUAGE_CONFIG = {
         "spells": ("spells.pt-br.md", "## Descrições das Magias"),
         "feats": ("feats.pt-br.md", "## Descrições de Talentos"),
         "magic_items": ("magic-items.pt-br.md", "## Itens Mágicos A–Z"),
+        "classes": "classes.pt-br.md",
         "field_map": {
             "Tempo de Conjuração": "castingTime",
             "Alcance": "range",
@@ -54,10 +57,12 @@ LANGUAGE_CONFIG = {
 }
 
 
-def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]]]:
-    """Divide o texto a partir de `start_marker` em blocos iniciados por `####`."""
+def split_sections(
+    text: str, heading_re: re.Pattern[str], start_marker: str | None = None
+) -> list[tuple[str, list[str]]]:
+    """Divide o texto a partir de `start_marker` (opcional) em blocos por `heading_re`."""
     lines = text.splitlines()
-    started = False
+    started = start_marker is None
     sections: list[tuple[str, list[str]]] = []
     current_name: str | None = None
     current_lines: list[str] = []
@@ -68,7 +73,7 @@ def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]
                 started = True
             continue
 
-        match = HEADING_H4_RE.match(line)
+        match = heading_re.match(line)
         if match:
             if current_name is not None:
                 sections.append((current_name, current_lines))
@@ -81,6 +86,11 @@ def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]
         sections.append((current_name, current_lines))
 
     return sections
+
+
+def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]]]:
+    """Divide o texto a partir de `start_marker` em blocos iniciados por `####`."""
+    return split_sections(text, HEADING_H4_RE, start_marker)
 
 
 def parse_spell_meta(subtitle: str, lang: str) -> dict[str, object]:
@@ -200,6 +210,15 @@ def parse_magic_items(path: Path, start_marker: str) -> list[dict[str, object]]:
     return items
 
 
+def parse_classes(path: Path) -> list[dict[str, object]]:
+    text = path.read_text(encoding="utf-8")
+    sections = split_sections(text, HEADING_H2_RE)
+    return [
+        {"name": name, "description": "\n".join(lines).strip()}
+        for name, lines in sections
+    ]
+
+
 def write_json(path: Path, data: list[dict[str, object]]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -216,14 +235,17 @@ def build_language(lang: str) -> None:
     spells = parse_spells(DOCS_DIR / spells_file, spells_marker, cfg["field_map"], lang)
     feats = parse_feats(DOCS_DIR / feats_file, feats_marker)
     magic_items = parse_magic_items(DOCS_DIR / items_file, items_marker)
+    classes = parse_classes(DOCS_DIR / cfg["classes"])
 
     write_json(DATA_DIR / f"spells{suffix}.json", spells)
     write_json(DATA_DIR / f"feats{suffix}.json", feats)
     write_json(DATA_DIR / f"magic-items{suffix}.json", magic_items)
+    write_json(DATA_DIR / f"classes{suffix}.json", classes)
 
     print(f"[{lang}] spells{suffix}.json: {len(spells)} registro(s)")
     print(f"[{lang}] feats{suffix}.json: {len(feats)} registro(s)")
     print(f"[{lang}] magic-items{suffix}.json: {len(magic_items)} registro(s)")
+    print(f"[{lang}] classes{suffix}.json: {len(classes)} registro(s)")
 
 
 def main() -> None:
