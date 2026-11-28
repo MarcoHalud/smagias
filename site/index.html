@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smagias</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Smagias</h1>
+    <nav aria-label="Categorias">
+      <button type="button" data-source="spells" class="active">Spells</button>
+      <button type="button" data-source="feats">Feats</button>
+      <button type="button" data-source="magic-items">Magic Items</button>
+    </nav>
+  </header>
+
+  <main>
+    <p id="status">Carregando...</p>
+    <ul id="items-list"></ul>
+  </main>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
