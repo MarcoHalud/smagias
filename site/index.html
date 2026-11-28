@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,17 +9,24 @@
 <body>
   <header>
     <h1>Smagias</h1>
-    <nav aria-label="Categorias">
-      <button type="button" data-source="spells" class="active">Spells</button>
-      <button type="button" data-source="feats">Feats</button>
-      <button type="button" data-source="magic-items">Magic Items</button>
-    </nav>
+    <div class="header-controls">
+      <nav aria-label="Categorias">
+        <button type="button" data-source="spells" class="active">Spells</button>
+        <button type="button" data-source="feats">Feats</button>
+        <button type="button" data-source="magic-items">Magic Items</button>
+        <button type="button" data-source="favorites">Favorites (0)</button>
+      </nav>
+      <div class="lang-switch" role="group" aria-label="Idioma dos dados">
+        <button type="button" data-lang="en" class="active">EN</button>
+        <button type="button" data-lang="pt-br">PT-BR</button>
+      </div>
+    </div>
   </header>
 
   <main>
     <div class="toolbar">
-      <input type="search" id="search-input" placeholder="Filtrar por nome, escola, classe ou texto..." aria-label="Filtrar registros">
-      <p id="status">Carregando...</p>
+      <input type="search" id="search-input" placeholder="Filter by name, school, class, or text..." aria-label="Filter entries">
+      <p id="status">Loading...</p>
     </div>
     <section id="items-list" class="cards" aria-live="polite"></section>
   </main>

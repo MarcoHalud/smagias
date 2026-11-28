@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 from pathlib import Path
@@ -13,8 +14,44 @@ DATA_DIR = ROOT / "site" / "data"
 HEADING_H4_RE = re.compile(r"^####\s+(.+?)\s*$")
 ITALIC_LINE_RE = re.compile(r"^_(.+?)_\s*$")
 BOLD_FIELD_RE = re.compile(r"^\*\*(.+?):\*\*\s*(.+?)\s*$")
-LEVEL_SPELL_RE = re.compile(r"^Level\s+(\d+)\s+([A-Za-z]+)\s*\(([^)]+)\)$")
-CANTRIP_SPELL_RE = re.compile(r"^([A-Za-z]+)\s+Cantrip\s*\(([^)]+)\)$")
+
+SPELL_PATTERNS = {
+    "en": {
+        "level": re.compile(r"^Level\s+(\d+)\s+([A-Za-z]+)\s*\(([^)]+)\)$"),
+        "cantrip": re.compile(r"^([A-Za-z]+)\s+Cantrip\s*\(([^)]+)\)$"),
+    },
+    "pt-br": {
+        "level": re.compile(r"^Nível\s+(\d+)\s+([^\s(]+)\s*\(([^)]+)\)$"),
+        "cantrip": re.compile(r"^Truque\s+de\s+([^\s(]+)\s*\(([^)]+)\)$"),
+    },
+}
+
+LANGUAGE_CONFIG = {
+    "en": {
+        "suffix": "",
+        "spells": ("spells.md", "## Spell Descriptions"),
+        "feats": ("feats.md", "## Feat Descriptions"),
+        "magic_items": ("magic-items.md", "## Magic Items A–Z"),
+        "field_map": {
+            "Casting Time": "castingTime",
+            "Range": "range",
+            "Components": "components",
+            "Duration": "duration",
+        },
+    },
+    "pt-br": {
+        "suffix": ".pt-br",
+        "spells": ("spells.pt-br.md", "## Descrições das Magias"),
+        "feats": ("feats.pt-br.md", "## Descrições de Talentos"),
+        "magic_items": ("magic-items.pt-br.md", "## Itens Mágicos A–Z"),
+        "field_map": {
+            "Tempo de Conjuração": "castingTime",
+            "Alcance": "range",
+            "Componentes": "components",
+            "Duração": "duration",
+        },
+    },
+}
 
 
 def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]]]:
@@ -46,9 +83,10 @@ def split_h4_sections(text: str, start_marker: str) -> list[tuple[str, list[str]
     return sections
 
 
-def parse_spell_meta(subtitle: str) -> dict[str, object]:
+def parse_spell_meta(subtitle: str, lang: str) -> dict[str, object]:
     """Extrai nível, escola e classes da linha de subtítulo da magia."""
-    level_match = LEVEL_SPELL_RE.match(subtitle)
+    patterns = SPELL_PATTERNS[lang]
+    level_match = patterns["level"].match(subtitle)
     if level_match:
         return {
             "level": int(level_match.group(1)),
@@ -56,7 +94,7 @@ def parse_spell_meta(subtitle: str) -> dict[str, object]:
             "classes": [c.strip() for c in level_match.group(3).split(",")],
         }
 
-    cantrip_match = CANTRIP_SPELL_RE.match(subtitle)
+    cantrip_match = patterns["cantrip"].match(subtitle)
     if cantrip_match:
         return {
             "level": 0,
@@ -67,15 +105,9 @@ def parse_spell_meta(subtitle: str) -> dict[str, object]:
     return {}
 
 
-def parse_spells(path: Path) -> list[dict[str, object]]:
+def parse_spells(path: Path, start_marker: str, field_map: dict[str, str], lang: str) -> list[dict[str, object]]:
     text = path.read_text(encoding="utf-8")
-    sections = split_h4_sections(text, "## Spell Descriptions")
-    field_map = {
-        "Casting Time": "castingTime",
-        "Range": "range",
-        "Components": "components",
-        "Duration": "duration",
-    }
+    sections = split_h4_sections(text, start_marker)
 
     spells: list[dict[str, object]] = []
     for name, lines in sections:
@@ -93,7 +125,7 @@ def parse_spells(path: Path) -> list[dict[str, object]]:
                     if italic:
                         subtitle = italic.group(1)
                         entry["subtitle"] = subtitle
-                        entry.update(parse_spell_meta(subtitle))
+                        entry.update(parse_spell_meta(subtitle, lang))
                         continue
                 field = BOLD_FIELD_RE.match(stripped)
                 if field and field.group(1) in field_map:
@@ -108,9 +140,9 @@ def parse_spells(path: Path) -> list[dict[str, object]]:
     return spells
 
 
-def parse_feats(path: Path) -> list[dict[str, object]]:
+def parse_feats(path: Path, start_marker: str) -> list[dict[str, object]]:
     text = path.read_text(encoding="utf-8")
-    sections = split_h4_sections(text, "## Feat Descriptions")
+    sections = split_h4_sections(text, start_marker)
 
     feats: list[dict[str, object]] = []
     for name, lines in sections:
@@ -139,9 +171,9 @@ def parse_feats(path: Path) -> list[dict[str, object]]:
     return feats
 
 
-def parse_magic_items(path: Path) -> list[dict[str, object]]:
+def parse_magic_items(path: Path, start_marker: str) -> list[dict[str, object]]:
     text = path.read_text(encoding="utf-8")
-    sections = split_h4_sections(text, "## Magic Items A–Z")
+    sections = split_h4_sections(text, start_marker)
 
     items: list[dict[str, object]] = []
     for name, lines in sections:
@@ -173,18 +205,40 @@ def write_json(path: Path, data: list[dict[str, object]]) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def build_language(lang: str) -> None:
+    cfg = LANGUAGE_CONFIG[lang]
+    suffix = cfg["suffix"]
+
+    spells_file, spells_marker = cfg["spells"]
+    feats_file, feats_marker = cfg["feats"]
+    items_file, items_marker = cfg["magic_items"]
+
+    spells = parse_spells(DOCS_DIR / spells_file, spells_marker, cfg["field_map"], lang)
+    feats = parse_feats(DOCS_DIR / feats_file, feats_marker)
+    magic_items = parse_magic_items(DOCS_DIR / items_file, items_marker)
+
+    write_json(DATA_DIR / f"spells{suffix}.json", spells)
+    write_json(DATA_DIR / f"feats{suffix}.json", feats)
+    write_json(DATA_DIR / f"magic-items{suffix}.json", magic_items)
+
+    print(f"[{lang}] spells{suffix}.json: {len(spells)} registro(s)")
+    print(f"[{lang}] feats{suffix}.json: {len(feats)} registro(s)")
+    print(f"[{lang}] magic-items{suffix}.json: {len(magic_items)} registro(s)")
+
+
 def main() -> None:
-    spells = parse_spells(DOCS_DIR / "spells.md")
-    feats = parse_feats(DOCS_DIR / "feats.md")
-    magic_items = parse_magic_items(DOCS_DIR / "magic-items.md")
+    parser = argparse.ArgumentParser(description="Build JSON data files from docs/*.md")
+    parser.add_argument(
+        "--lang",
+        choices=["en", "pt-br", "all"],
+        default="all",
+        help="Language dataset to generate (default: all)",
+    )
+    args = parser.parse_args()
 
-    write_json(DATA_DIR / "spells.json", spells)
-    write_json(DATA_DIR / "feats.json", feats)
-    write_json(DATA_DIR / "magic-items.json", magic_items)
-
-    print(f"spells.json: {len(spells)} registro(s)")
-    print(f"feats.json: {len(feats)} registro(s)")
-    print(f"magic-items.json: {len(magic_items)} registro(s)")
+    languages = ["en", "pt-br"] if args.lang == "all" else [args.lang]
+    for lang in languages:
+        build_language(lang)
 
 
 if __name__ == "__main__":

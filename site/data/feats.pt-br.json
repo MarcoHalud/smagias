@@ -1,0 +1,372 @@
+[
+  {
+    "name": "Alerta",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Proficiência em Iniciativa._ Quando rolar Iniciativa, você pode adicionar seu Bônus de Proficiência à rolagem.\n\n_Troca de Iniciativa._ Imediatamente após rolar Iniciativa, você pode trocar sua Iniciativa com a Iniciativa de um aliado voluntário no mesmo combate. Você não pode fazer essa troca se você ou o aliado estiver com a condição Incapacitado."
+  },
+  {
+    "name": "Artesão",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Proficiência com Ferramentas._ Você ganha proficiência com três Ferramentas de Artesão diferentes à sua escolha.\n\n_Desconto._ Sempre que comprar um item não mágico, você recebe um desconto de 20 por cento.\n\n_Fabricação Rápida._ Ao terminar um Descanso Longo, você pode fabricar uma peça de equipamento da tabela de Fabricação Rápida, desde que possua as Ferramentas de Artesão associadas a esse item e tenha proficiência com elas. O item dura até você terminar outro Descanso Longo, momento em que se desfaz."
+  },
+  {
+    "name": "Atacante Selvagem",
+    "category": "Talento de Origem",
+    "description": "Você treinou para desferir golpes particularmente devastadores. Uma vez por turno, quando atingir um alvo com uma arma, você pode rolar os dados de dano da arma duas vezes e usar qualquer um dos resultados contra o alvo."
+  },
+  {
+    "name": "Brigão de Taverna",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Ataque Desarmado Aprimorado._ Quando atingir com seu Ataque Desarmado e causar dano, você pode causar dano de Concussão igual a 1d4 mais seu modificador de Força em vez do dano normal de um Ataque Desarmado.\n\n_Rerrolagem de Dano._ Sempre que rolar um dado de dano para o seu Ataque Desarmado, você pode rerrolar o dado se tirar 1 e deve usar o novo resultado.\n\n_Armas Improvisadas._ Você tem proficiência com armas improvisadas.\n\n_Empurrão._ Quando atingir uma criatura com um Ataque Desarmado como parte da ação Atacar no seu turno, você pode causar dano ao alvo e também empurrá-lo 1,5 metro para longe de você. Você pode usar este benefício apenas uma vez por turno."
+  },
+  {
+    "name": "Curandeiro",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Médico de Combate._ Se você tiver um Kit de Primeiros Socorros, pode gastar um uso dele e cuidar de uma criatura a até 1,5 metro de você como uma ação Utilizar. Essa criatura pode gastar um de seus Dados de Pontos de Vida, e você então rola esse dado. A criatura recupera uma quantidade de Pontos de Vida igual ao resultado mais seu Bônus de Proficiência.\n\n_Rerrolagem de Cura._ Sempre que rolar um dado para determinar a quantidade de Pontos de Vida restaurados com uma magia ou com o benefício Médico de Combate deste talento, você pode rerrolar o dado se tirar 1 e deve usar o novo resultado."
+  },
+  {
+    "name": "Habilidoso",
+    "category": "Talento de Origem",
+    "description": "Você ganha proficiência em qualquer combinação de três perícias ou ferramentas à sua escolha.\n\n_Repetível._ Você pode adquirir este talento mais de uma vez."
+  },
+  {
+    "name": "Iniciado em Magia",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Dois Truques._ Você aprende dois truques à sua escolha da lista de magias de Clérigo, Druida ou Mago. Inteligência, Sabedoria ou Carisma é o seu atributo de conjuração para as magias deste talento (escolha quando selecionar este talento).\n\n_Magia de 1º Nível._ Escolha uma magia de 1º nível da mesma lista selecionada para os truques deste talento. Você sempre tem essa magia preparada. Você pode conjurá-la uma vez sem gastar um espaço de magia e recupera a capacidade de conjurá-la dessa forma ao terminar um Descanso Longo. Você também pode conjurar a magia usando quaisquer espaços de magia que possuir.\n\n_Troca de Magia._ Sempre que ganhar um novo nível, você pode substituir uma das magias escolhidas para este talento por outra magia do mesmo nível da lista escolhida.\n\n_Repetível._ Você pode adquirir este talento mais de uma vez, mas deve escolher uma lista de magias diferente a cada vez."
+  },
+  {
+    "name": "Musicista",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Treinamento com Instrumentos._ Você ganha proficiência com três Instrumentos Musicais à sua escolha.\n\n_Canção Encorajadora._ Ao terminar um Descanso Curto ou Longo, você pode tocar uma música em um Instrumento Musical com o qual tenha proficiência e conceder Inspiração Heroica aos aliados que ouvirem a canção. O número de aliados que você pode afetar dessa forma é igual ao seu Bônus de Proficiência."
+  },
+  {
+    "name": "Resistente (Vigoroso)",
+    "category": "Talento de Origem",
+    "description": "Seu máximo de Pontos de Vida aumenta em uma quantidade igual ao dobro do seu nível de personagem quando você adquire este talento. Sempre que ganhar um nível de personagem depois disso, seu máximo de Pontos de Vida aumenta em 2 Pontos de Vida adicionais."
+  },
+  {
+    "name": "Sortudo",
+    "category": "Talento de Origem",
+    "description": "Você recebe os seguintes benefícios.\n\n_Pontos de Sorte._ Você possui um número de Pontos de Sorte igual ao seu Bônus de Proficiência e pode gastá-los nos benefícios abaixo. Você recupera seus Pontos de Sorte gastos ao terminar um Descanso Longo.\n\n_Vantagem._ Quando rolar um d20 para um Teste de d20, você pode gastar 1 Ponto de Sorte para conceder Vantagem a si mesmo na rolagem.\n\n_Desvantagem._ Quando uma criatura rolar um d20 para uma jogada de ataque contra você, você pode gastar 1 Ponto de Sorte para impor Desvantagem nessa rolagem."
+  },
+  {
+    "name": "Adepto Elemental",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Característica Conjuração ou Magia de Pacto)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Maestria Elemental._ Escolha um dos seguintes tipos de dano: Ácido, Elétrico, Frio, Ígneo ou Trovejante. As magias que você conjura ignoram Resistência ao dano do tipo escolhido. Além disso, quando rolar dano para uma magia que você conjura que cause dano desse tipo, você pode tratar qualquer 1 em um dado de dano como um 2.\n\n_Repetível._ Você pode adquirir este talento mais de uma vez, mas deve escolher um tipo de dano diferente a cada vez para Maestria Elemental."
+  },
+  {
+    "name": "Agarrador",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Socar e Agarrar._ Quando atingir uma criatura com um Ataque Desarmado como parte da ação Atacar no seu turno, você pode usar tanto a opção de Dano quanto a de Agarrar. Você pode usar este benefício apenas uma vez por turno.\n\n_Vantagem no Ataque._ Você tem Vantagem em jogadas de ataque contra uma criatura Agarrada por você.\n\n_Lutador Ágil._ Você não precisa gastar deslocamento extra para mover uma criatura Agarrada por você se a criatura for do seu tamanho ou menor."
+  },
+  {
+    "name": "Atirador Aguçado",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza em 1, até um máximo de 20.\n\n_Ignorar Cobertura._ Seus ataques à distância com armas ignoram Meia Cobertura e Cobertura de Três Quartos.\n\n_Disparar em Corpo a Corpo._ Estar a até 1,5 metro de um inimigo não impõe Desvantagem nas suas jogadas de ataque com armas à Distância.\n\n_Tiros Longos._ Atacar em alcance longo não impõe Desvantagem nas suas jogadas de ataque com armas à Distância."
+  },
+  {
+    "name": "Atirador de Magia",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Característica Conjuração ou Magia de Pacto)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Ignorar Cobertura._ Suas jogadas de ataque para magias ignoram Meia Cobertura e Cobertura de Três Quartos.\n\n_Conjurar em Corpo a Corpo._ Estar a até 1,5 metro de um inimigo não impõe Desvantagem nas suas jogadas de ataque com magias.\n\n_Alcance Aumentado._ Quando conjurar uma magia que tenha alcance de pelo menos 3 metros e exija uma jogada de ataque, você pode aumentar o alcance da magia em 18 metros."
+  },
+  {
+    "name": "Atleta",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Deslocamento de Escalada._ Você ganha um Deslocamento de Escalada igual ao seu Deslocamento.\n\n_Levantar Rápido._ Quando estiver com a condição Caído, você pode se levantar gastando apenas 1,5 metro de deslocamento.\n\n_Salto._ Você pode fazer um Salto em Distância ou Salto em Altura com corrida após se mover apenas 1,5 metro."
+  },
+  {
+    "name": "Ator",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Carisma 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Carisma em 1, até um máximo de 20.\n\n_Personificação._ Enquanto estiver disfarçado como uma pessoa real ou fictícia, você tem Vantagem em testes de Carisma (Enganação ou Atuação) para convencer outros de que você é essa pessoa.\n\n_Mímica._ Você pode imitar os sons de outras criaturas, incluindo fala. Uma criatura que ouça a imitação deve passar em um teste de Sabedoria (Intuição) para determinar que o efeito é falso (CD 8 mais seu modificador de Carisma e seu Bônus de Proficiência)."
+  },
+  {
+    "name": "Combatente Montado",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força, Destreza ou Sabedoria em 1, até um máximo de 20.\n\n_Golpe Montado._ Enquanto estiver montado, você tem Vantagem em jogadas de ataque contra qualquer criatura desmontada a até 1,5 metro da sua montaria que seja pelo menos uma categoria de tamanho menor que a montaria.\n\n_Esquiva Rápida._ Se sua montaria for submetida a um efeito que permita fazer um teste de resistência de Destreza para sofrer apenas metade do dano, ela não sofre dano se passar no teste de resistência e sofre apenas metade do dano se falhar. Para que sua montaria receba este benefício, você deve estar montado nela e nenhum dos dois pode estar com a condição Incapacitado.\n\n_Desviar._ Enquanto estiver montado, você pode forçar um ataque que atinja sua montaria a atingir você em vez dela, se não estiver com a condição Incapacitado."
+  },
+  {
+    "name": "Combate com Duas Armas Aprimorado (Dual Wielder)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Combate com Duas Armas Aprimorado._ Quando realizar a ação Atacar no seu turno e atacar com uma arma que tenha a propriedade Leve, você pode fazer um ataque extra como uma Ação Bônus mais tarde no mesmo turno com uma arma diferente, que deve ser uma arma Corpo a Corpo que não tenha a propriedade Pesada/Duas Mãos (Duas Mãos). Você não adiciona seu modificador de atributo ao dano do ataque extra, a menos que esse modificador seja negativo.\n\n_Saque Rápido._ Você pode sacar ou guardar duas armas que não tenham a propriedade Duas Mãos quando normalmente poderia sacar ou guardar apenas uma."
+  },
+  {
+    "name": "Conjurador de Guerra",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Característica Conjuração ou Magia de Pacto)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Concentração._ Você tem Vantagem em testes de resistência de Constituição que fizer para manter Concentração.\n\n_Magia Reativa._ Quando uma criatura provocar um Ataque de Oportunidade seu ao sair do seu alcance, você pode usar uma Reação para conjurar uma magia na criatura em vez de fazer um Ataque de Oportunidade. A magia deve ter tempo de conjuração de uma ação e deve ter como alvo apenas essa criatura.\n\n_Componentes Somáticos._ Você pode executar os componentes Somáticos de magias mesmo quando estiver segurando armas ou um Escudo em uma ou em ambas as mãos."
+  },
+  {
+    "name": "Conjurador de Rituais",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Inteligência, Sabedoria ou Carisma 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Magias Rituais._ Escolha uma quantidade de magias de 1º nível igual ao seu Bônus de Proficiência que possuam o marcador Ritual. Você sempre tem essas magias preparadas e pode conjurá-las com quaisquer espaços de magia que possuir. O atributo de conjuração dessas magias é o atributo aumentado por este talento. Sempre que seu Bônus de Proficiência aumentar depois disso, você pode adicionar uma magia de 1º nível adicional com o marcador Ritual às magias sempre preparadas por esta característica.\n\n_Ritual Rápido._ Com este benefício, você pode conjurar uma magia Ritual que tenha preparada usando seu tempo de conjuração normal em vez do tempo estendido de um Ritual. Fazer isso não exige um espaço de magia. Uma vez que conjurar a magia dessa forma, você não pode usar este benefício novamente até terminar um Descanso Longo."
+  },
+  {
+    "name": "Cortador (Slasher)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Jarrete._ Uma vez por turno, quando atingir uma criatura com um ataque que cause dano Cortante, você pode reduzir o Deslocamento dessa criatura em 3 metros até o início do seu próximo turno.\n\n_Crítico Aprimorado._ Quando obtiver um Acerto Crítico que cause dano Cortante a uma criatura, ela tem Desvantagem em jogadas de ataque até o início do seu próximo turno."
+  },
+  {
+    "name": "Cozinheiro (Chef)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Constituição ou Sabedoria em 1, até um máximo de 20.\n\n_Utensílios de Cozinheiro._ Você ganha proficiência com Utensílios de Cozinheiro se ainda não tiver.\n\n_Refeição Restauradora._ Como parte de um Descanso Curto, você pode cozinhar uma comida especial se tiver ingredientes e Utensílios de Cozinheiro à mão. Você pode preparar comida suficiente para um número de criaturas igual a 4 mais seu Bônus de Proficiência. Ao final do Descanso Curto, qualquer criatura que comer a comida e gastar um ou mais Dados de Pontos de Vida para recuperar Pontos de Vida recupera 1d8 Pontos de Vida extras.\n\n_Guloseimas Revigorantes._ Com 1 hora de trabalho ou ao terminar um Descanso Longo, você pode preparar um número de guloseimas igual ao seu Bônus de Proficiência se tiver ingredientes e Utensílios de Cozinheiro à mão. Essas guloseimas especiais duram 8 horas após serem feitas. Uma criatura pode usar uma Ação Bônus para comer uma dessas guloseimas e ganhar uma quantidade de Pontos de Vida Temporários igual ao seu Bônus de Proficiência."
+  },
+  {
+    "name": "Duelista Defensivo",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza em 1, até um máximo de 20.\n\n_Aparar._ Se você estiver segurando uma arma Acuidade e outra criatura o atingir com um ataque corpo a corpo, você pode usar uma Reação para adicionar seu Bônus de Proficiência à sua Classe de Armadura, podendo fazer com que o ataque erre você. Você recebe esse bônus na sua CA contra ataques corpo a corpo até o início do seu próximo turno."
+  },
+  {
+    "name": "Durável",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Constituição em 1, até um máximo de 20.\n\n_Desafiar a Morte._ Você tem Vantagem em Testes de Resistência contra a Morte.\n\n_Recuperação Rápida._ Como uma Ação Bônus, você pode gastar um dos seus Dados de Pontos de Vida, rolar o dado e recuperar uma quantidade de Pontos de Vida igual ao resultado."
+  },
+  {
+    "name": "Envenenador",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza ou Inteligência em 1, até um máximo de 20.\n\n_Veneno Potente._ Quando fizer uma jogada de dano que cause dano Venenoso, ela ignora Resistência a dano Venenoso.\n\n_Preparar Veneno._ Você ganha proficiência com o Kit de Venenos. Com 1 hora de trabalho usando um Kit de Venenos e gastando 50 PO em materiais, você pode criar um número de doses de veneno igual ao seu Bônus de Proficiência. Como uma Ação Bônus, você pode aplicar uma dose de veneno a uma arma ou peça de munição. Uma vez aplicado, o veneno mantém sua potência por 1 minuto ou até você atingir com a arma ou munição. Quando uma criatura sofrer dano da arma ou munição revestida, essa criatura deve passar em um teste de resistência de Constituição (CD 8 mais o modificador do atributo aumentado por este talento e seu Bônus de Proficiência) ou sofrer 2d8 de dano Venenoso e ficar com a condição Envenenado até o final do seu próximo turno."
+  },
+  {
+    "name": "Especialista em Besta",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza em 1, até um máximo de 20.\n\n_Ignorar Recarga._ Você ignora a propriedade Recarga da Besta de Mão, Besta Pesada e Besta Leve (todas chamadas de bestas neste talento). Se estiver segurando uma delas, você pode carregar uma munição nela mesmo que não tenha uma mão livre.\n\n_Disparar em Corpo a Corpo._ Estar a até 1,5 metro de um inimigo não impõe Desvantagem nas suas jogadas de ataque com bestas.\n\n_Combate com Duas Armas._ Quando fizer o ataque extra da propriedade Leve, você pode adicionar seu modificador de atributo ao dano do ataque extra se esse ataque for feito com uma besta que tenha a propriedade Leve e você já não esteja adicionando esse modificador ao dano."
+  },
+  {
+    "name": "Especialista em Perícia",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 20.\n\n_Proficiência em Perícia._ Você ganha proficiência em uma perícia à sua escolha.\n\n_Especialização._ Escolha uma perícia na qual você tenha proficiência, mas não tenha Especialização. Você ganha Especialização nessa perícia."
+  },
+  {
+    "name": "Esmagador (Crusher)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Constituição em 1, até um máximo de 20.\n\n_Empurrão._ Uma vez por turno, quando atingir uma criatura com um ataque que cause dano de Concussão, você pode movê-la 1,5 metro para um espaço desocupado se o alvo for no máximo uma categoria de tamanho maior que você.\n\n_Crítico Aprimorado._ Quando obtiver um Acerto Crítico que cause dano de Concussão a uma criatura, as jogadas de ataque contra essa criatura têm Vantagem até o início do seu próximo turno."
+  },
+  {
+    "name": "Furtivo (Skulker)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza em 1, até um máximo de 20.\n\n_Percepção às Cegas._ Você tem Percepção às Cegas com alcance de 3 metros.\n\n_Névoa da Guerra._ Você aproveita as distrações do combate, ganhando Vantagem em qualquer teste de Destreza (Furtividade) que fizer como parte da ação Esconder durante o combate.\n\n_Franco-Atirador._ Se fizer uma jogada de ataque enquanto estiver escondido e o ataque errar, fazer a jogada de ataque não revela sua localização."
+  },
+  {
+    "name": "Investida (Charger)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Disparada Aprimorada._ Quando realizar a ação Disparada, seu Deslocamento aumenta em 3 metros para essa ação.\n\n_Ataque em Investida._ Se você se mover pelo menos 3 metros em linha reta em direção a um alvo imediatamente antes de atingi-lo com uma jogada de ataque corpo a corpo como parte da ação Atacar, escolha um dos seguintes efeitos: ganhe um bônus de +1d8 na jogada de dano do ataque, ou empurre o alvo até 3 metros para longe se ele for no máximo uma categoria de tamanho maior que você. Você pode usar este benefício apenas uma vez em cada um dos seus turnos."
+  },
+  {
+    "name": "Líder Inspirador",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Sabedoria ou Carisma 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Performance Revigorante._ Ao terminar um Descanso Curto ou Longo, você pode fazer uma apresentação inspiradora: um discurso, canção ou dança. Ao fazê-lo, escolha até seis aliados (o que pode incluir você mesmo) a até 9 metros de você que testemunhem a apresentação. As criaturas escolhidas ganham Pontos de Vida Temporários iguais ao seu nível de personagem mais o modificador do atributo que você aumentou com este talento."
+  },
+  {
+    "name": "Matador de Magos",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Quebra de Concentração._ Quando você causar dano a uma criatura que esteja se concentrando, ela tem Desvantagem no teste de resistência que fizer para manter a Concentração.\n\n_Mente Protegida._ Se falhar em um teste de resistência de Inteligência, Sabedoria ou Carisma, você pode escolher ter sucesso em vez disso. Uma vez que usar este benefício, você não pode usá-lo novamente até terminar um Descanso Curto ou Longo."
+  },
+  {
+    "name": "Melhoria no Valor de Atributo",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Aumente um valor de atributo à sua escolha em 2, ou aumente dois valores de atributo à sua escolha em 1. Este talento não pode aumentar um valor de atributo acima de 20.\n\n_Repetível._ Você pode adquirir este talento mais de uma vez."
+  },
+  {
+    "name": "Mente Aguçada",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Inteligência 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência em 1, até um máximo de 20.\n\n_Conhecimento Erudito._ Escolha uma das seguintes perícias: Arcanismo, História, Investigação, Natureza ou Religião. Se não tiver proficiência na perícia escolhida, você ganha proficiência nela; se já tiver proficiência, você ganha Especialização nela.\n\n_Estudo Rápido._ Você pode realizar a ação Estudar como uma Ação Bônus."
+  },
+  {
+    "name": "Mestre de Armas",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Propriedade de Maestria._ Seu treinamento com armas permite usar a propriedade de maestria de um tipo de arma Simples ou Marcial à sua escolha, desde que tenha proficiência com ela. Sempre que terminar um Descanso Longo, você pode trocar o tipo de arma por outra arma elegível."
+  },
+  {
+    "name": "Mestre de Armas de Haste",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Golpe com a Haste._ Imediatamente após realizar a ação Atacar e atacar com um Bordão, uma Lança ou uma arma que tenha as propriedades Pesada e Alcance, você pode usar uma Ação Bônus para fazer um ataque corpo a corpo com a extremidade oposta da arma. A arma causa dano de Concussão, e o dado de dano da arma para este ataque é 1d4.\n\n_Golpe Reativo._ Enquanto estiver segurando um Bordão, uma Lança ou uma arma que tenha as propriedades Pesada e Alcance, você pode usar uma Reação para fazer um ataque corpo a corpo contra uma criatura que entrar no alcance que você tem com essa arma."
+  },
+  {
+    "name": "Mestre de Armas Grandes",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força em 1, até um máximo de 20.\n\n_Maestria com Armas Pesadas._ Quando atingir uma criatura com uma arma que tenha a propriedade Pesada como parte da ação Atacar no seu turno, você pode fazer com que a arma cause dano extra ao alvo. O dano extra é igual ao seu Bônus de Proficiência.\n\n_Trespassar._ Imediatamente após obter um Acerto Crítico com uma arma Corpo a Corpo ou reduzir uma criatura a 0 Pontos de Vida com uma, você pode fazer um ataque com a mesma arma como uma Ação Bônus."
+  },
+  {
+    "name": "Mestre de Armaduras Médias",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Treinamento com Armaduras Médias)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Usuário Destro._ Enquanto estiver usando armadura Média, você pode adicionar 3, em vez de 2, à sua CA se tiver um valor de Destreza igual a 16 ou maior."
+  },
+  {
+    "name": "Mestre de Armaduras Pesadas",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Treinamento com Armaduras Pesadas)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Constituição ou Força em 1, até um máximo de 20.\n\n_Redução de Dano._ Quando for atingido por um ataque enquanto estiver usando armadura Pesada, qualquer dano de Concussão, Perfurante e Cortante causado a você por esse ataque é reduzido por uma quantidade igual ao seu Bônus de Proficiência."
+  },
+  {
+    "name": "Mestre de Escudos",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Treinamento com Escudos)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força em 1, até um máximo de 20.\n\n_Golpe com Escudo._ Se você atacar uma criatura a até 1,5 metro de você como parte da ação Atacar e atingir com uma arma Corpo a Corpo, você pode golpear o alvo imediatamente com seu Escudo se ele estiver equipado, forçando o alvo a fazer um teste de resistência de Força (CD 8 mais seu modificador de Força e Bônus de Proficiência). Em caso de falha, você empurra o alvo 1,5 metro para longe de você ou o deixa com a condição Caído (à sua escolha). Você pode usar este benefício apenas uma vez em cada um dos seus turnos.\n\n_Interpor Escudo._ Se você for submetido a um efeito que permita fazer um teste de resistência de Destreza para sofrer apenas metade do dano, você pode usar uma Reação para não sofrer dano se passar no teste de resistência e estiver segurando um Escudo."
+  },
+  {
+    "name": "Observador",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Inteligência ou Sabedoria 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência ou Sabedoria em 1, até um máximo de 20.\n\n_Observador Perspicaz._ Escolha uma das seguintes perícias: Intuição, Investigação ou Percepção. Se não tiver proficiência na perícia escolhida, você ganha proficiência nela; se já tiver proficiência, você ganha Especialização nela.\n\n_Busca Rápida._ Você pode realizar a ação Procurar como uma Ação Bônus."
+  },
+  {
+    "name": "Perfurador (Piercer)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Perfurar._ Uma vez por turno, quando atingir uma criatura com um ataque que cause dano Perfurante, você pode rerrolar um dos dados de dano do ataque e deve usar o novo resultado.\n\n_Crítico Aprimorado._ Quando obtiver um Acerto Crítico que cause dano Perfurante a uma criatura, você pode rolar um dado de dano adicional ao determinar o dano Perfurante extra que o alvo sofre."
+  },
+  {
+    "name": "Resiliente",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Escolha um atributo no qual você não tenha proficiência em testes de resistência. Aumente o valor do atributo escolhido em 1, até um máximo de 20.\n\n_Proficiência em Teste de Resistência._ Você ganha proficiência em testes de resistência com o atributo escolhido."
+  },
+  {
+    "name": "Sentinela",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Força ou Destreza 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Guardião._ Imediatamente após uma criatura a até 1,5 metro de você realizar a ação Desengajar ou atingir um alvo diferente de você com um ataque, você pode fazer um Ataque de Oportunidade contra essa criatura.\n\n_Paralisar._ Quando atingir uma criatura com um Ataque de Oportunidade, o Deslocamento da criatura torna-se 0 pelo restante do turno atual."
+  },
+  {
+    "name": "Telecinético",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Telecinese Menor._ Você aprende o truque _Mãos Mágicas_. Você pode conjurá-lo sem componentes Verbais ou Somáticos, pode tornar a mão espectral Invisível, e o alcance dela bem como a distância máxima que ela pode ficar de você aumentam em 9 metros quando você o conjura. O atributo de conjuração da magia é o atributo aumentado por este talento.\n\n_Empurrão Telecinético._ Como uma Ação Bônus, você pode empurrar telecineticamente uma criatura que possa ver a até 9 metros de você. Ao fazê-lo, o alvo deve passar em um teste de resistência de Força (CD 8 mais o modificador do atributo aumentado por este talento e seu Bônus de Proficiência) ou ser movido 1,5 metro na sua direção ou para longe de você."
+  },
+  {
+    "name": "Telepático",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Expressão Telepática._ Você pode falar telepaticamente com qualquer criatura que possa ver a até 18 metros de você. Suas mensagens telepáticas são em um idioma que você conheça, e a criatura só entende você se conhecer esse idioma. Sua comunicação não concede à criatura a capacidade de responder a você telepaticamente.\n\n_Detectar Pensamentos._ Você sempre tem a magia _Detectar Pensamentos_ preparada. Você pode conjurá-la sem gastar um espaço de magia ou componentes de magia, e deve terminar um Descanso Longo antes de poder conjurá-la dessa forma novamente. Você também pode conjurá-la usando espaços de magia que possuir do nível apropriado. O atributo de conjuração dela é o atributo aumentado por este talento."
+  },
+  {
+    "name": "Tocado pelas Fadas",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Magia Feérica._ Escolha uma magia de 1º nível da escola de magia Adivinhação ou Encantamento. Você sempre tem essa magia e a magia _Passo Nebuloso_ preparadas. Você pode conjurar cada uma dessas magias sem gastar um espaço de magia. Uma vez que conjurar qualquer uma delas dessa forma, não poderá conjurar aquela magia dessa forma novamente até terminar um Descanso Longo. Você também pode conjurar essas magias usando espaços de magia que possuir do nível apropriado. O atributo de conjuração das magias é o atributo aumentado por este talento."
+  },
+  {
+    "name": "Tocado pelas Sombras",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 20.\n\n_Magia Sombria._ Escolha uma magia de 1º nível da escola de magia Ilusão ou Necromancia. Você sempre tem essa magia e a magia _Invisibilidade_ preparadas. Você pode conjurar cada uma dessas magias sem gastar um espaço de magia. Uma vez que conjurar qualquer uma delas dessa forma, não poderá conjurar aquela magia dessa forma novamente até terminar um Descanso Longo. Você também pode conjurar essas magias usando espaços de magia que possuir do nível apropriado. O atributo de conjuração das magias é o atributo aumentado por este talento."
+  },
+  {
+    "name": "Treinamento em Armaduras Leves (Lightly Armored)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Treinamento com Armaduras._ Você ganha treinamento com armaduras Leves e Escudos."
+  },
+  {
+    "name": "Treinamento em Armaduras Médias (Moderately Armored)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Treinamento com Armaduras Leves)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 20.\n\n_Treinamento com Armaduras._ Você ganha treinamento com armaduras Médias."
+  },
+  {
+    "name": "Treinamento em Armaduras Pesadas (Heavily Armored)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Treinamento com Armaduras Médias)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Constituição ou Força em 1, até um máximo de 20.\n\n_Treinamento com Armaduras._ Você ganha treinamento com armaduras Pesadas."
+  },
+  {
+    "name": "Veloz (Speedy)",
+    "category": "Talento Geral (Pré-requisito: Nível 4+, Destreza ou Constituição 13+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Destreza ou Constituição em 1, até um máximo de 20.\n\n_Aumento de Deslocamento._ Seu Deslocamento aumenta em 3 metros.\n\n_Disparada em Terreno Difícil._ Quando realizar a ação Disparada no seu turno, Terreno Difícil não custa deslocamento extra pelo restante desse turno.\n\n_Movimento Ágil._ Ataques de Oportunidade têm Desvantagem contra você."
+  },
+  {
+    "name": "Arquearia",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Você recebe um bônus de +2 nas jogadas de ataque que fizer com armas à Distância."
+  },
+  {
+    "name": "Combate às Cegas",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Você tem Percepção às Cegas com alcance de 3 metros."
+  },
+  {
+    "name": "Combate com Armas de Arremesso",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando atingir com uma jogada de ataque à distância usando uma arma que tenha a propriedade Arremesso, você ganha um bônus de +2 na jogada de dano."
+  },
+  {
+    "name": "Combate com Armas Grandes",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando rolar dano para um ataque que fizer com uma arma Corpo a Corpo que esteja segurando com duas mãos, você pode tratar qualquer 1 ou 2 em um dado de dano como um 3. A arma deve ter a propriedade Duas Mãos ou Versátil para receber este benefício."
+  },
+  {
+    "name": "Combate com Duas Armas",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando fizer um ataque extra como resultado de usar uma arma que tenha a propriedade Leve, você pode adicionar seu modificador de atributo ao dano desse ataque se já não o estiver adicionando ao dano."
+  },
+  {
+    "name": "Defesa",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Enquanto estiver usando armadura Leve, Média ou Pesada, você ganha um bônus de +1 na Classe de Armadura."
+  },
+  {
+    "name": "Duelo",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando estiver segurando uma arma Corpo a Corpo em uma mão e nenhuma outra arma, você ganha um bônus de +2 nas jogadas de dano com essa arma."
+  },
+  {
+    "name": "Interceptação",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando uma criatura que você possa ver atingir outra criatura a até 1,5 metro de você com uma jogada de ataque, você pode usar uma Reação para reduzir o dano causado ao alvo em 1d10 mais seu Bônus de Proficiência. Você deve estar segurando um Escudo ou uma arma Simples ou Marcial para usar esta Reação."
+  },
+  {
+    "name": "Luta Desarmada",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando atingir com seu Ataque Desarmado e causar dano, você pode causar dano de Concussão igual a 1d6 mais seu modificador de Força em vez do dano normal de um Ataque Desarmado. Se não estiver segurando nenhuma arma ou um Escudo ao fazer a jogada de ataque, o d6 torna-se um d8.\n\nNo início de cada um dos seus turnos, você pode causar 1d4 de dano de Concussão a uma criatura Agarrada por você."
+  },
+  {
+    "name": "Proteção",
+    "category": "Talento de Estilo de Luta (Pré-requisito: Característica Estilo de Luta)",
+    "description": "Quando uma criatura que você possa ver atacar um alvo diferente de você que esteja a até 1,5 metro de você, você pode usar uma Reação para interpor seu Escudo se estiver segurando um. Você impõe Desvantagem na jogada de ataque desencadeadora e em todas as outras jogadas de ataque contra o alvo até o início do seu próximo turno se permanecer a até 1,5 metro do alvo."
+  },
+  {
+    "name": "Dádiva da Fortitude",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Saúde Fortificada._ Seu máximo de Pontos de Vida aumenta em 40. Além disso, sempre que recuperar Pontos de Vida, você pode recuperar Pontos de Vida adicionais iguais ao seu modificador de Constituição. Uma vez que recuperar esses Pontos de Vida adicionais, você não pode fazê-lo novamente até o início do seu próximo turno."
+  },
+  {
+    "name": "Dádiva da Ofensiva Irresistível",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Força ou Destreza em 1, até um máximo de 30.\n\n_Superar Defesas._ O dano de Concussão, Perfurante e Cortante que você causa sempre ignora Resistência.\n\n_Golpe Avassalador._ Quando rolar 20 no d20 para uma jogada de ataque, você pode causar dano extra ao alvo igual ao valor de atributo aumentado por este talento. O tipo do dano extra é o mesmo do ataque."
+  },
+  {
+    "name": "Dádiva da Perícia",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Adepto Completo._ Você ganha proficiência em todas as perícias.\n\n_Especialização._ Escolha uma perícia na qual você não tenha Especialização. Você ganha Especialização nessa perícia."
+  },
+  {
+    "name": "Dádiva da Proeza em Combate",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Mira Inigualável._ Quando errar uma jogada de ataque, você pode acertar em vez disso. Uma vez que usar este benefício, você não pode usá-lo novamente até o início do seu próximo turno."
+  },
+  {
+    "name": "Dádiva da Recordação de Magia",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+, Característica Conjuração)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente seu valor de Inteligência, Sabedoria ou Carisma em 1, até um máximo de 30.\n\n_Conjuração Gratuita._ Sempre que conjurar uma magia com um espaço de magia de 1º a 4º nível, role 1d4. Se o número rolado for igual ao nível do espaço, o espaço não é gasto."
+  },
+  {
+    "name": "Dádiva da Recuperação",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Última Resistência._ Quando seria reduzido a 0 Pontos de Vida, você pode cair para 1 Ponto de Vida em vez disso e recuperar uma quantidade de Pontos de Vida igual à metade do seu máximo de Pontos de Vida. Uma vez que usar este benefício, você não pode usá-lo novamente até terminar um Descanso Longo.\n\n_Recuperar Vitalidade._ Você possui uma reserva de dez d10s. Como uma Ação Bônus, você pode gastar dados dessa reserva, rolar esses dados e recuperar uma quantidade de Pontos de Vida igual ao total da rolagem. Você recupera todos os dados gastos ao terminar um Descanso Longo."
+  },
+  {
+    "name": "Dádiva da Resistência Elemental",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Resistências Elementais._ Você ganha Resistência a dois dos seguintes tipos de dano à sua escolha: Ácido, Elétrico, Frio, Ígneo, Necrótico, Psíquico, Radiante, Trovejante ou Venenoso. Sempre que terminar um Descanso Longo, você pode alterar suas escolhas.\n\n_Redirecionamento Elemental._ Quando sofrer dano de um dos tipos escolhidos para o benefício Resistências Elementais, você pode usar uma Reação para direcionar dano do mesmo tipo contra outra criatura que possa ver a até 18 metros de você e que não esteja atrás de Cobertura Total. Se fizer isso, essa criatura deve passar em um teste de resistência de Destreza (CD 8 mais seu modificador de Constituição e Bônus de Proficiência) ou sofrer dano igual a 2d12 mais seu modificador de Constituição."
+  },
+  {
+    "name": "Dádiva da Velocidade",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Artista da Fuga._ Como uma Ação Bônus, você pode realizar a ação Desengajar, o que também encerra a condição Agarrado em você.\n\n_Rapidez._ Seu Deslocamento aumenta em 9 metros."
+  },
+  {
+    "name": "Dádiva da Viagem Dimensional",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Passos Cintilantes._ Imediatamente após realizar a ação Atacar ou a ação Magia, você pode se teletransportar até 9 metros para um espaço desocupado que possa ver."
+  },
+  {
+    "name": "Dádiva da Visão Verdadeira",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Visão Verdadeira._ Você tem Visão Verdadeira com alcance de 18 metros."
+  },
+  {
+    "name": "Dádiva do Destino",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Melhorar o Destino._ Quando você ou outra criatura a até 18 metros de você passar ou falhar em um Teste de d20, você pode rolar 2d4 e aplicar o total rolado como bônus ou penalidade na rolagem do d20. Uma vez que usar este benefício, você não pode usá-lo novamente até rolar Iniciativa ou terminar um Descanso Curto ou Longo."
+  },
+  {
+    "name": "Dádiva do Espírito Noturno",
+    "category": "Talento de Dádiva Épica (Pré-requisito: Nível 19+)",
+    "description": "Você recebe os seguintes benefícios.\n\n_Aumento no Valor de Atributo._ Aumente um valor de atributo à sua escolha em 1, até um máximo de 30.\n\n_Fundir-se às Sombras._ Enquanto estiver em Penumbra ou Escuridão, você pode conceder a si mesmo a condição Invisível como uma Ação Bônus. A condição termina em você imediatamente após você realizar uma ação, uma Ação Bônus ou uma Reação.\n\n_Forma Sombria._ Enquanto estiver em Penumbra ou Escuridão, você tem Resistência a todo dano, exceto Psíquico e Radiante."
+  }
+]

@@ -23,9 +23,23 @@ header {
   margin-bottom: 1.25rem;
 }
 
-nav {
+.header-controls {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+}
+
+nav,
+.lang-switch {
+  display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.lang-switch {
+  padding-left: 0.75rem;
+  border-left: 1px solid color-mix(in srgb, currentColor 25%, transparent);
 }
 
 button {
@@ -68,9 +82,46 @@ button.active {
   padding: 1rem 1.25rem;
 }
 
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.card-title-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .card h2 {
   margin: 0 0 0.25rem;
   font-size: 1.25rem;
+}
+
+.card-badge {
+  font-size: 0.75rem;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  opacity: 0.85;
+}
+
+.fav-btn {
+  flex-shrink: 0;
+  padding: 0.25rem 0.55rem;
+  font-size: 1.15rem;
+  line-height: 1;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  background: transparent;
+}
+
+.fav-btn[aria-pressed='true'] {
+  color: #eab308;
+  border-color: #eab308;
 }
 
 .card-subtitle {
