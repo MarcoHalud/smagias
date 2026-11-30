@@ -1,19 +1,23 @@
-const DATA_FILES = {
-  en: {
-    spells: './data/spells.json',
-    feats: './data/feats.json',
-    'magic-items': './data/magic-items.json',
-    classes: './data/classes.json',
-  },
-  'pt-br': {
-    spells: './data/spells.pt-br.json',
-    feats: './data/feats.pt-br.json',
-    'magic-items': './data/magic-items.pt-br.json',
-    classes: './data/classes.pt-br.json',
-  },
-};
+const CATEGORIES = [
+  'spells',
+  'feats',
+  'magic-items',
+  'classes',
+  'equipment',
+  'character-creation',
+  'character-origins',
+  'playing-the-game',
+  'rules-glossary',
+  'gameplay-toolbox',
+  'animals',
+  'monsters',
+  'monsters-a-z',
+];
 
-const CATEGORIES = ['spells', 'feats', 'magic-items', 'classes'];
+const DATA_FILES = {
+  en: Object.fromEntries(CATEGORIES.map((cat) => [cat, `./data/${cat}.json`])),
+  'pt-br': Object.fromEntries(CATEGORIES.map((cat) => [cat, `./data/${cat}.pt-br.json`])),
+};
 
 const I18N = {
   en: {
@@ -23,6 +27,15 @@ const I18N = {
       feats: 'Feats',
       'magic-items': 'Magic Items',
       classes: 'Classes',
+      equipment: 'Equipment',
+      'character-creation': 'Character Creation',
+      'character-origins': 'Character Origins',
+      'playing-the-game': 'Playing the Game',
+      'rules-glossary': 'Rules Glossary',
+      'gameplay-toolbox': 'Gameplay Toolbox',
+      animals: 'Animals',
+      monsters: 'Monsters',
+      'monsters-a-z': 'Monsters A–Z',
       search: 'Search All',
       favorites: 'Favorites',
     },
@@ -30,7 +43,7 @@ const I18N = {
     loading: (cat) => `Loading ${cat}...`,
     countAll: (total, cat) => `${total} record(s) in ${cat}.`,
     countFiltered: (shown, total, cat) => `${shown} of ${total} record(s) in ${cat}.`,
-    searchPrompt: 'Type a term above to search across Spells, Feats, Magic Items, and Classes.',
+    searchPrompt: 'Type a term above to search across all categories.',
     searchResults: (shown, total, query) => `${shown} result(s) for "${query}" across ${total} total records.`,
     prevMatch: 'Previous match (Shift+Enter)',
     nextMatch: 'Next match (Enter)',
@@ -52,6 +65,15 @@ const I18N = {
       feats: 'Talentos',
       'magic-items': 'Itens Mágicos',
       classes: 'Classes',
+      equipment: 'Equipamento',
+      'character-creation': 'Criação de Personagem',
+      'character-origins': 'Origens de Personagem',
+      'playing-the-game': 'Jogando o Jogo',
+      'rules-glossary': 'Glossário de Regras',
+      'gameplay-toolbox': 'Caixa de Ferramentas',
+      animals: 'Animais',
+      monsters: 'Monstros',
+      'monsters-a-z': 'Monstros A–Z',
       search: 'Busca Geral',
       favorites: 'Favoritos',
     },
@@ -59,7 +81,7 @@ const I18N = {
     loading: (cat) => `Carregando ${cat}...`,
     countAll: (total, cat) => `${total} registro(s) em ${cat}.`,
     countFiltered: (shown, total, cat) => `${shown} de ${total} registro(s) em ${cat}.`,
-    searchPrompt: 'Digite um termo acima para buscar em Magias, Talentos, Itens Mágicos e Classes.',
+    searchPrompt: 'Digite um termo acima para buscar em todas as categorias.',
     searchResults: (shown, total, query) => `${shown} resultado(s) para "${query}" em ${total} registros.`,
     prevMatch: 'Ocorrência anterior (Shift+Enter)',
     nextMatch: 'Próxima ocorrência (Enter)',
@@ -81,7 +103,7 @@ const FAVORITES_STORAGE_KEY = 'smagias-favorites';
 
 const urlLang = new URLSearchParams(window.location.search).get('lang');
 const storedLang = localStorage.getItem(LANG_STORAGE_KEY);
-let currentLang = DATA_FILES[urlLang] ? urlLang : DATA_FILES[storedLang] ? storedLang : 'en';
+let currentLang = DATA_FILES[urlLang] ? urlLang : DATA_FILES[storedLang] ? storedLang : 'pt-br';
 let currentCategory = 'spells';
 
 const cache = new Map();

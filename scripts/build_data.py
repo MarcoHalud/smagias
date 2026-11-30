@@ -27,13 +27,39 @@ SPELL_PATTERNS = {
     },
 }
 
+H2_DATASETS = {
+    "en": {
+        "classes": "classes.md",
+        "animals": "animals.md",
+        "character-creation": "character-creation.md",
+        "character-origins": "character-origins.md",
+        "equipment": "equipment.md",
+        "gameplay-toolbox": "gameplay-toolbox.md",
+        "monsters-a-z": "monsters-A-Z.md",
+        "monsters": "monsters.md",
+        "playing-the-game": "playing-the-game.md",
+        "rules-glossary": "rules-glossary.md",
+    },
+    "pt-br": {
+        "classes": "classes.pt-br.md",
+        "animals": "animals.pt-br.md",
+        "character-creation": "character-creation.pt-br.md",
+        "character-origins": "character-origins.pt-br.md",
+        "equipment": "equipment.pt-br.md",
+        "gameplay-toolbox": "gameplay-toolbox.pt-br.md",
+        "monsters-a-z": "monsters-A-Z.pt-br.md",
+        "monsters": "monsters.pt-br.md",
+        "playing-the-game": "playing-the-game.pt-br.md",
+        "rules-glossary": "rules-glossary.pt-br.md",
+    },
+}
+
 LANGUAGE_CONFIG = {
     "en": {
         "suffix": "",
         "spells": ("spells.md", "## Spell Descriptions"),
         "feats": ("feats.md", "## Feat Descriptions"),
         "magic_items": ("magic-items.md", "## Magic Items A–Z"),
-        "classes": "classes.md",
         "field_map": {
             "Casting Time": "castingTime",
             "Range": "range",
@@ -46,7 +72,6 @@ LANGUAGE_CONFIG = {
         "spells": ("spells.pt-br.md", "## Descrições das Magias"),
         "feats": ("feats.pt-br.md", "## Descrições de Talentos"),
         "magic_items": ("magic-items.pt-br.md", "## Itens Mágicos A–Z"),
-        "classes": "classes.pt-br.md",
         "field_map": {
             "Tempo de Conjuração": "castingTime",
             "Alcance": "range",
@@ -210,7 +235,7 @@ def parse_magic_items(path: Path, start_marker: str) -> list[dict[str, object]]:
     return items
 
 
-def parse_classes(path: Path) -> list[dict[str, object]]:
+def parse_h2_sections(path: Path) -> list[dict[str, object]]:
     text = path.read_text(encoding="utf-8")
     sections = split_sections(text, HEADING_H2_RE)
     return [
@@ -235,17 +260,19 @@ def build_language(lang: str) -> None:
     spells = parse_spells(DOCS_DIR / spells_file, spells_marker, cfg["field_map"], lang)
     feats = parse_feats(DOCS_DIR / feats_file, feats_marker)
     magic_items = parse_magic_items(DOCS_DIR / items_file, items_marker)
-    classes = parse_classes(DOCS_DIR / cfg["classes"])
 
     write_json(DATA_DIR / f"spells{suffix}.json", spells)
     write_json(DATA_DIR / f"feats{suffix}.json", feats)
     write_json(DATA_DIR / f"magic-items{suffix}.json", magic_items)
-    write_json(DATA_DIR / f"classes{suffix}.json", classes)
 
     print(f"[{lang}] spells{suffix}.json: {len(spells)} registro(s)")
     print(f"[{lang}] feats{suffix}.json: {len(feats)} registro(s)")
     print(f"[{lang}] magic-items{suffix}.json: {len(magic_items)} registro(s)")
-    print(f"[{lang}] classes{suffix}.json: {len(classes)} registro(s)")
+
+    for key, filename in H2_DATASETS[lang].items():
+        records = parse_h2_sections(DOCS_DIR / filename)
+        write_json(DATA_DIR / f"{key}{suffix}.json", records)
+        print(f"[{lang}] {key}{suffix}.json: {len(records)} registro(s)")
 
 
 def main() -> None:

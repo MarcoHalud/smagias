@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,12 +15,21 @@
         <button type="button" data-source="feats">Feats</button>
         <button type="button" data-source="magic-items">Magic Items</button>
         <button type="button" data-source="classes">Classes</button>
+        <button type="button" data-source="equipment">Equipment</button>
+        <button type="button" data-source="character-creation">Character Creation</button>
+        <button type="button" data-source="character-origins">Character Origins</button>
+        <button type="button" data-source="playing-the-game">Playing the Game</button>
+        <button type="button" data-source="rules-glossary">Rules Glossary</button>
+        <button type="button" data-source="gameplay-toolbox">Gameplay Toolbox</button>
+        <button type="button" data-source="animals">Animals</button>
+        <button type="button" data-source="monsters">Monsters</button>
+        <button type="button" data-source="monsters-a-z">Monsters A–Z</button>
         <button type="button" data-source="search">Search All</button>
         <button type="button" data-source="favorites">Favorites (0)</button>
       </nav>
       <div class="lang-switch" role="group" aria-label="Idioma dos dados">
-        <button type="button" data-lang="en" class="active">EN</button>
-        <button type="button" data-lang="pt-br">PT-BR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="pt-br" class="active">PT-BR</button>
       </div>
     </div>
   </header>
@@ -28,14 +37,14 @@
   <main>
     <div class="toolbar">
       <div class="search-box">
-        <input type="search" id="search-input" placeholder="Filter by name, school, class, or text..." aria-label="Filter entries">
+        <input type="search" id="search-input" placeholder="Filtrar por nome, escola, classe ou texto..." aria-label="Filtrar registros">
         <div class="search-nav" id="search-nav" hidden>
           <span id="hit-counter" aria-live="polite">0 / 0</span>
-          <button type="button" id="prev-hit" aria-label="Previous match" title="Previous (Shift+Enter)">▲</button>
-          <button type="button" id="next-hit" aria-label="Next match" title="Next (Enter)">▼</button>
+          <button type="button" id="prev-hit" aria-label="Ocorrência anterior (Shift+Enter)" title="Ocorrência anterior (Shift+Enter)">▲</button>
+          <button type="button" id="next-hit" aria-label="Próxima ocorrência (Enter)" title="Próxima ocorrência (Enter)">▼</button>
         </div>
       </div>
-      <p id="status">Loading...</p>
+      <p id="status">Carregando...</p>
     </div>
     <section id="items-list" class="cards" aria-live="polite"></section>
   </main>
